@@ -43,7 +43,7 @@ function renderListings() {
         <div class="listing-card">
             <div class="listing-image">
                 🏠
-                ${kos.id <= 3 ? '<span class="listing-badge">BARU</span>' : ''}
+                ${kos.id <= 3 ? '<span class="listing-badge">TOP LISTING</span>' : ''}
             </div>
             <div class="listing-content">
                 <div class="listing-title">${kos.nama}</div>
@@ -246,4 +246,5 @@ window.onclick = function(event) {
 }
 
 // INITIAL RENDER
+
 renderListings();
