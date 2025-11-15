@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMIGO - Kos Jakarta Terbaik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a onclick="goHome()" class="logo">
+                <img src="c:\Users\Tama 25\Desktop\KOS\www.sewakost.com\www.sewakost.com\kost-jakarta\logo.jpg" alt="HOMIGO" style="width: 100px; height: 100px; border-radius: 8px;">
+                <div>
+                    <div class="logo-text">HOMIGO</div>
+                    <small>Kos Jakarta</small>
+                </div>
+            </a>
+
+            <nav>
+                <a onclick="goHome()" class="active">Kos</a>
+            </nav>
+
+            <button class="btn-pasang-iklan" onclick="openPasangIklanModal()">📢 Pasang Iklan</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+        <!-- HOME PAGE -->
+        <div id="homePage">
+            <div class="page-title">
+                <h1>Kos Jakarta Berkualitas</h1>
+                <p>Temukan kos impianmu di Jakarta dengan HOMIGO</p>
+            </div>
+
+            <div class="container-layout">
+                <!-- SIDEBAR FILTER -->
+                <aside class="sidebar">
+                    <!-- Filter Lokasi -->
+                    <div class="filter-box">
+                        <h3>📍 Lokasi</h3>
+                        <ul>
+                            <li><a onclick="filterBy('lokasi', 'Jakarta Barat')" data-filter="Jakarta Barat"><span>Jakarta Barat</span></a></li>
+                            <li><a onclick="filterBy('lokasi', 'Jakarta Pusat')" data-filter="Jakarta Pusat"><span>Jakarta Pusat</span></a></li>
+                            <li><a onclick="filterBy('lokasi', 'Jakarta Selatan')" data-filter="Jakarta Selatan"><span>Jakarta Selatan</span></a></li>
+                            <li><a onclick="filterBy('lokasi', 'Jakarta Timur')" data-filter="Jakarta Timur"><span>Jakarta Timur</span></a></li>
+                            <li><a onclick="filterBy('lokasi', 'Jakarta Utara')" data-filter="Jakarta Utara"><span>Jakarta Utara</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Filter Jenis Kos -->
+                    <div class="filter-box">
+                        <h3>👥 Jenis Kos</h3>
+                        <ul>
+                            <li><a onclick="filterBy('jenis', 'Kost Campur')" data-filter="Kost Campur"><span>Kost Campur</span></a></li>
+                            <li><a onclick="filterBy('jenis', 'Kost Putri')" data-filter="Kost Putri"><span>Kost Putri</span></a></li>
+                            <li><a onclick="filterBy('jenis', 'Kost Putra')" data-filter="Kost Putra"><span>Kost Putra</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Filter Fasilitas -->
+                    <div class="filter-box">
+                        <h3>🔧 Fasilitas</h3>
+                        <ul>
+                            <li><a onclick="filterBy('fasilitas', 'AC')" data-filter="AC"><span>AC</span></a></li>
+                            <li><a onclick="filterBy('fasilitas', 'WiFi')" data-filter="WiFi"><span>WiFi Gratis</span></a></li>
+                            <li><a onclick="filterBy('fasilitas', 'Kamar Mandi Dalam')" data-filter="Kamar Mandi Dalam"><span>Kamar Mandi Dalam</span></a></li>
+                            <li><a onclick="filterBy('fasilitas', 'Parkir')" data-filter="Parkir"><span>Parkir</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Filter Harga -->
+                    <div class="filter-box">
+                        <h3>💰 Harga</h3>
+                        <ul>
+                            <li><a onclick="filterBy('harga', '0-500000')" data-filter="0-500000"><span>< Rp 500rb</span></a></li>
+                            <li><a onclick="filterBy('harga', '500000-1000000')" data-filter="500000-1000000"><span>Rp 500rb - 1jt</span></a></li>
+                            <li><a onclick="filterBy('harga', '1000000-2000000')" data-filter="1000000-2000000"><span>Rp 1jt - 2jt</span></a></li>
+                            <li><a onclick="filterBy('harga', '2000000-3000000')" data-filter="2000000-3000000"><span>Rp 2jt - 3jt</span></a></li>
+                            <li><a onclick="filterBy('harga', '3000000-9999999')" data-filter="3000000-9999999"><span>> Rp 3jt</span></a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- LISTINGS -->
+                <div id="listingsContainer" class="listings-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL DETAIL KOS -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content" id="detailContent"></div>
+    </div>
+
+    <!-- MODAL PASANG IKLAN -->
+    <div id="pasangIklanModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('pasangIklanModal')">&times;</span>
+            <h2>📝 Pasang Iklan Kos Baru</h2>
+            <form onsubmit="submitPasangIklan(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="namaKos">Nama Kos *</label>
+                        <input type="text" id="namaKos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hargaKos">Harga (Rp/bulan) *</label>
+                        <input type="number" id="hargaKos" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lokasiKos">Lokasi *</label>
+                        <select id="lokasiKos" required>
+                            <option value="">Pilih Lokasi</option>
+                            <option value="Jakarta Barat">Jakarta Barat</option>
+                            <option value="Jakarta Pusat">Jakarta Pusat</option>
+                            <option value="Jakarta Selatan">Jakarta Selatan</option>
+                            <option value="Jakarta Timur">Jakarta Timur</option>
+                            <option value="Jakarta Utara">Jakarta Utara</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jenisKos">Jenis Kos *</label>
+                        <select id="jenisKos" required>
+                            <option value="">Pilih Jenis</option>
+                            <option value="Kost Campur">Kost Campur</option>
+                            <option value="Kost Putri">Kost Putri</option>
+                            <option value="Kost Putra">Kost Putra</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="deskripsiKos">Deskripsi *</label>
+                    <textarea id="deskripsiKos" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Fasilitas (Centang yang tersedia)</label>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <label><input type="checkbox" name="fasilitas" value="AC"> AC</label>
+                        <label><input type="checkbox" name="fasilitas" value="WiFi"> WiFi</label>
+                        <label><input type="checkbox" name="fasilitas" value="Kamar Mandi Dalam"> Kamar Mandi Dalam</label>
+                        <label><input type="checkbox" name="fasilitas" value="Parkir"> Parkir</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="noPengelola">No. Pengelola *</label>
+                        <input type="tel" id="noPengelola" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailPengelola">Email Pengelola *</label>
+                        <input type="email" id="emailPengelola" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">✅ Pasang Iklan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
